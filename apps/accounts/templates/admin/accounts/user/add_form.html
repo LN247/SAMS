@@ -1,0 +1,8 @@
+{% extends "admin/auth/user/add_form.html" %}
+{% block form_top %}
+  {% if not is_popup %}
+    <p>Enter the account details and choose the role. Then fill in the matching profile below:
+       the <strong>farmer profile</strong> for a FARMER, the <strong>buyer profile</strong> for a BUYER,
+       and neither for an ADMIN. The role cannot be changed after the account is created.</p>
+  {% endif %}
+{% endblock %}
