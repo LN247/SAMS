@@ -1,0 +1,55 @@
+Creating test database for alias 'default' ('test_sams')...
+Found 20 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: accounts, admin, auth, contenttypes, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying accounts.0001_initial... OK
+  Applying contenttypes.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying sessions.0001_initial...test_anonymous_user_is_sent_to_login (accounts.tests.AccessControlTests.test_anonymous_user_is_sent_to_login) ... ok
+test_deactivated_account_is_forbidden (accounts.tests.AccessControlTests.test_deactivated_account_is_forbidden) ... ok
+test_right_role_is_allowed (accounts.tests.AccessControlTests.test_right_role_is_allowed) ... ok
+test_wrong_role_is_forbidden (accounts.tests.AccessControlTests.test_wrong_role_is_forbidden) ... ok
+test_database_requires_business_name_for_business_buyer (accounts.tests.ProfileTests.test_database_requires_business_name_for_business_buyer) ... ok
+test_failed_registration_leaves_nothing_behind (accounts.tests.ProfileTests.test_failed_registration_leaves_nothing_behind) ... ok
+test_one_profile_per_user (accounts.tests.ProfileTests.test_one_profile_per_user) ... ok
+test_profile_must_match_role (accounts.tests.ProfileTests.test_profile_must_match_role) ... ok
+test_register_buyer (accounts.tests.ProfileTests.test_register_buyer) ... ok
+test_register_farmer_creates_user_and_profile_together (accounts.tests.ProfileTests.test_register_farmer_creates_user_and_profile_together) ... ok
+test_user_with_profile_cannot_be_deleted (accounts.tests.ProfileTests.test_user_with_profile_cannot_be_deleted) ... ok
+test_admin_site_access_by_role (accounts.tests.UserModelTests.test_admin_site_access_by_role) ... ok
+test_custom_user_model_is_active (accounts.tests.UserModelTests.test_custom_user_model_is_active) ... ok
+test_database_rejects_unknown_role (accounts.tests.UserModelTests.test_database_rejects_unknown_role) ... ok
+test_email_is_lowercased_and_password_hashed (accounts.tests.UserModelTests.test_email_is_lowercased_and_password_hashed) ... ok
+test_email_unique (accounts.tests.UserModelTests.test_email_unique) ... ok
+test_phone_unique_but_optional (accounts.tests.UserModelTests.test_phone_unique_but_optional) ... ok
+test_role_is_required (accounts.tests.UserModelTests.test_role_is_required) ... ok
+test_superuser_is_admin_role_and_only_admin_reaches_django_admin (accounts.tests.UserModelTests.test_superuser_is_admin_role_and_only_admin_reaches_django_admin) ... ok
+test_tables_and_columns_follow_approved_design (accounts.tests.UserModelTests.test_tables_and_columns_follow_approved_design) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 11.891s
+
+OK
+Destroying test database for alias 'default' ('test_sams')...
+ OK
+System check identified no issues (0 silenced).
