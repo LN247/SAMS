@@ -1,0 +1,76 @@
+# DB_ENGINE=sqlite python manage.py test apps.accounts -v 2
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Found 40 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: accounts, admin, auth, contenttypes, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying accounts.0001_initial... OK
+  Applying contenttypes.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying sessions.0001_initial...test_anonymous_user_is_sent_to_sams_login (apps.accounts.tests.AccessControlTests.test_anonymous_user_is_sent_to_sams_login) ... ok
+test_class_mixin_refuses_deactivated_user (apps.accounts.tests.AccessControlTests.test_class_mixin_refuses_deactivated_user) ... ok
+test_class_mixins_send_anonymous_users_to_login (apps.accounts.tests.AccessControlTests.test_class_mixins_send_anonymous_users_to_login) ... ok
+test_deactivated_account_is_forbidden (apps.accounts.tests.AccessControlTests.test_deactivated_account_is_forbidden) ... ok
+test_farmer_and_buyer_mixins_allow_only_their_role (apps.accounts.tests.AccessControlTests.test_farmer_and_buyer_mixins_allow_only_their_role) ... ok
+test_owned_queryset_refuses_farmer_without_profile (apps.accounts.tests.AccessControlTests.test_owned_queryset_refuses_farmer_without_profile) ... ok
+test_owned_queryset_refuses_non_farmers (apps.accounts.tests.AccessControlTests.test_owned_queryset_refuses_non_farmers) ... ok
+test_owned_queryset_shows_only_the_signed_in_farmers_records (apps.accounts.tests.AccessControlTests.test_owned_queryset_shows_only_the_signed_in_farmers_records) ... ok
+test_right_role_is_allowed (apps.accounts.tests.AccessControlTests.test_right_role_is_allowed) ... ok
+test_role_required_mixin_with_several_roles (apps.accounts.tests.AccessControlTests.test_role_required_mixin_with_several_roles) ... ok
+test_wrong_role_is_forbidden (apps.accounts.tests.AccessControlTests.test_wrong_role_is_forbidden) ... ok
+test_add_admin_needs_no_profile (apps.accounts.tests.AdminTests.test_add_admin_needs_no_profile) ... ok
+test_add_buyer_with_a_farmer_profile_is_refused (apps.accounts.tests.AdminTests.test_add_buyer_with_a_farmer_profile_is_refused) ... ok
+test_add_farmer_with_profile (apps.accounts.tests.AdminTests.test_add_farmer_with_profile) ... ok
+test_add_farmer_without_profile_is_refused (apps.accounts.tests.AdminTests.test_add_farmer_without_profile_is_refused) ... ok
+test_no_delete_and_no_groups (apps.accounts.tests.AdminTests.test_no_delete_and_no_groups) ... ok
+test_only_admin_reaches_admin_site (apps.accounts.tests.AdminTests.test_only_admin_reaches_admin_site) ... ok
+test_role_is_read_only_after_creation (apps.accounts.tests.AdminTests.test_role_is_read_only_after_creation) ... ok
+test_home_requires_sign_in_and_logout_works (apps.accounts.tests.LoginRouteTests.test_home_requires_sign_in_and_logout_works) ... ok
+test_login_url_is_the_sams_page_not_the_admin (apps.accounts.tests.LoginRouteTests.test_login_url_is_the_sams_page_not_the_admin) ... ok
+test_sign_in_with_email_any_case_then_home_shows_role (apps.accounts.tests.LoginRouteTests.test_sign_in_with_email_any_case_then_home_shows_role) ... ok
+test_wrong_password_is_refused (apps.accounts.tests.LoginRouteTests.test_wrong_password_is_refused) ... ok
+test_database_requires_business_name_for_business_buyer (apps.accounts.tests.ProfileTests.test_database_requires_business_name_for_business_buyer) ... ok
+test_failed_registration_leaves_nothing_behind (apps.accounts.tests.ProfileTests.test_failed_registration_leaves_nothing_behind) ... ok
+test_one_profile_per_user (apps.accounts.tests.ProfileTests.test_one_profile_per_user) ... ok
+test_profile_must_match_role (apps.accounts.tests.ProfileTests.test_profile_must_match_role) ... ok
+test_register_buyer (apps.accounts.tests.ProfileTests.test_register_buyer) ... ok
+test_register_farmer_creates_user_and_profile_together (apps.accounts.tests.ProfileTests.test_register_farmer_creates_user_and_profile_together) ... ok
+test_user_with_profile_cannot_be_deleted (apps.accounts.tests.ProfileTests.test_user_with_profile_cannot_be_deleted) ... ok
+test_other_fields_can_still_be_edited (apps.accounts.tests.RoleChangeTests.test_other_fields_can_still_be_edited) ... ok
+test_role_change_is_reported_by_validation (apps.accounts.tests.RoleChangeTests.test_role_change_is_reported_by_validation) ... ok
+test_role_of_existing_user_cannot_be_changed_on_save (apps.accounts.tests.RoleChangeTests.test_role_of_existing_user_cannot_be_changed_on_save) ... ok
+test_custom_user_model_lives_in_apps_accounts (apps.accounts.tests.UserModelTests.test_custom_user_model_lives_in_apps_accounts) ... ok
+test_database_rejects_unknown_role (apps.accounts.tests.UserModelTests.test_database_rejects_unknown_role) ... ok
+test_email_is_lowercased_and_password_hashed (apps.accounts.tests.UserModelTests.test_email_is_lowercased_and_password_hashed) ... ok
+test_email_unique (apps.accounts.tests.UserModelTests.test_email_unique) ... ok
+test_phone_unique_but_optional (apps.accounts.tests.UserModelTests.test_phone_unique_but_optional) ... ok
+test_role_is_required (apps.accounts.tests.UserModelTests.test_role_is_required) ... ok
+test_superuser_is_admin_role_and_only_admin_holds_admin_permissions (apps.accounts.tests.UserModelTests.test_superuser_is_admin_role_and_only_admin_holds_admin_permissions) ... ok
+test_tables_and_columns_follow_approved_design (apps.accounts.tests.UserModelTests.test_tables_and_columns_follow_approved_design) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 29.250s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+ OK
+System check identified no issues (0 silenced).

@@ -1,0 +1,19 @@
+{% extends "accounts/base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<h1 class="h3">Welcome, {{ user.first_name }}</h1>
+<p class="text-muted">You are signed in as a <strong>{{ user.get_role_display }}</strong>.</p>
+<div class="card shadow-sm mt-4"><div class="card-body">
+  {% if user.is_farmer %}
+    <h2 class="h5">Farmer area</h2>
+    <p class="mb-0">Your farms, production, stock, sales and finances will appear here as the modules are built.
+      {% if user.farmer_profile %}Public name: <strong>{{ user.farmer_profile.display_name }}</strong>.{% endif %}</p>
+  {% elif user.is_buyer %}
+    <h2 class="h5">Buyer area</h2>
+    <p class="mb-0">Browsing the marketplace and placing orders will appear here when the marketplace module is built.</p>
+  {% elif user.is_administrator %}
+    <h2 class="h5">Administrator</h2>
+    <p class="mb-0">Manage accounts in the <a href="{% url 'admin:index' %}">SAMS administration site</a>.</p>
+  {% endif %}
+</div></div>
+{% endblock %}

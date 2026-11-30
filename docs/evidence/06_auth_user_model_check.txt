@@ -1,0 +1,10 @@
+# Review point 8: which AUTH_USER_MODEL value does Django accept?
+
+## AUTH_USER_MODEL = 'apps.accounts.User'
+ValueError: Invalid model reference 'apps.accounts.User'. String model references must be of the form 'app_label.ModelName'.
+
+## AUTH_USER_MODEL = 'accounts.User'  (used)
+System check identified no issues (0 silenced).
+AppConfig.name  = apps.accounts
+AppConfig.label = accounts
+get_user_model() -> apps.accounts.models.User

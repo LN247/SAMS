@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Smart Agricultural Management System (SAMS)
 
 ## 1. Project Overview
@@ -147,7 +146,34 @@ The project is developed collaboratively by a team of four members, with respons
 **Project Type:** Undergraduate Software Engineering Project  
 **Architecture:** Modular Monolith  
 **Platform:** Web Application
-=======
-# SAMS
-A smart algricultural management system that helps commercial farmers monitor their farms from cultivation to the market
->>>>>>> origin/main
+
+---
+
+## 13. Accounts and Authentication
+
+The `apps.accounts` app implements the core account entities of the approved database design.
+
+- **Custom user model** (`AUTH_USER_MODEL = 'accounts.User'`, defined in `apps/accounts/models.py`): users sign in with their e-mail address and have exactly one role: `FARMER`, `BUYER` or `ADMIN`. The role is fixed when the account is created.
+- **Farmer and buyer profiles** (`FarmerProfile`, `BuyerProfile`): created together with the user, so a farmer always has a farmer profile and a buyer always has a buyer profile.
+- **Role-based access** (`apps/accounts/permissions.py`): views are limited by role, and farmer pages only show the signed-in farmer's own records.
+- **Sign-in pages:** `/accounts/login/`, `/accounts/logout/`, `/accounts/home/`. The Django Admin (`/admin/`) is for `ADMIN` accounts only.
+
+### Using PostgreSQL instead of SQLite
+
+SQLite remains the default. To use PostgreSQL, create the database and set `DB_ENGINE=postgresql` with the connection values in `.env`:
+
+```sql
+CREATE ROLE sams LOGIN PASSWORD 'choose-a-password' CREATEDB;   -- CREATEDB lets the tests create a test database
+CREATE DATABASE sams OWNER sams ENCODING 'UTF8';
+```
+
+### First run
+
+```powershell
+python manage.py migrate
+python manage.py createsuperuser                                   # creates an ADMIN account
+python manage.py seed_demo_accounts --password "SomeLocalPassword1" # optional demo farmers and buyers
+python manage.py test apps.accounts
+```
+
+Details, design decisions and evidence: [`docs/ACCOUNTS_CORE.md`](docs/ACCOUNTS_CORE.md).
