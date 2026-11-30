@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Smart Agricultural Management System (SAMS)
 
 ## 1. Project Overview
@@ -146,3 +147,7 @@ The project is developed collaboratively by a team of four members, with respons
 **Project Type:** Undergraduate Software Engineering Project  
 **Architecture:** Modular Monolith  
 **Platform:** Web Application
+=======
+# SAMS
+A smart algricultural management system that helps commercial farmers monitor their farms from cultivation to the market
+>>>>>>> origin/main
