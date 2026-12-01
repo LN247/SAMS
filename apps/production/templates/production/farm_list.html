@@ -1,0 +1,8 @@
+{% extends "accounts/base.html" %}
+{% block title %}My farms{% endblock %}
+{% block content %}
+<div class="row g-4"><aside class="col-md-3 col-lg-2"><div class="sams-sidebar"><div class="fw-bold fs-5 px-2">Farm Production</div><div class="small text-white-50 px-2 mt-1">Farmer workspace</div><a class="sams-nav-link mt-4" href="{% url 'production:dashboard' %}">Overview</a><a class="sams-nav-link active" href="{% url 'production:farm_list' %}">My farms</a><a class="sams-nav-link" href="{% url 'production:farm_create' %}">Register farm</a></div></aside>
+<main class="col-md-9 col-lg-10"><div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4"><div><div class="sams-label">Farmer workspace / Production</div><h1 class="h2 fw-bold mb-0">My farms</h1></div><a class="btn btn-sams" href="{% url 'production:farm_create' %}">＋ Register farm</a></div>
+<div class="row g-3">{% for farm in farms %}<div class="col-lg-6"><div class="card sams-card h-100"><div class="card-body"><span class="badge text-bg-light">{{ farm.status }}</span><h2 class="h5 mt-3">{{ farm.name }}</h2><p class="sams-label">{{ farm.town }}, {{ farm.region }}</p><div class="small mb-3">{% if farm.total_area %}{{ farm.total_area }} {{ farm.area_unit }}{% else %}Area not provided{% endif %} · {{ farm.plot_count }} plots</div><a href="{% url 'production:farm_detail' farm.pk %}" class="btn btn-sm btn-outline-success">Manage farm</a></div></div></div>{% empty %}<div class="col-12"><div class="card sams-card p-5 text-center"><h2 class="h5">No farm records yet</h2><p class="text-secondary">Register a farm to see it here.</p><a class="btn btn-sams mx-auto" href="{% url 'production:farm_create' %}">Register a farm</a></div></div>{% endfor %}</div>
+</main></div>
+{% endblock %}
