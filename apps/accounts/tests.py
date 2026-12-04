@@ -272,12 +272,12 @@ class LoginRouteTests(TestCase):
         self.assertEqual(reverse(settings.LOGIN_URL), "/accounts/login/")
         self.assertEqual(self.client.get("/accounts/login/").status_code, 200)
 
-    def test_sign_in_with_email_any_case_then_home_shows_role(self):
+    def test_sign_in_with_email_any_case_redirects_farmer_to_dashboard(self):
         make_farmer()
         resp = self.client.post("/accounts/login/", {"username": "F@Example.com", "password": PW})
-        self.assertRedirects(resp, "/accounts/home/")
-        page = self.client.get("/accounts/home/")
-        self.assertContains(page, "signed in as a <strong>Farmer</strong>", html=False)
+        self.assertRedirects(resp, "/production/")
+        page = self.client.get("/production/")
+        self.assertContains(page, "Farm overview")
 
     def test_wrong_password_is_refused(self):
         make_buyer()

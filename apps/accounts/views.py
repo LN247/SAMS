@@ -3,6 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView
 from django.db import IntegrityError
 from django.shortcuts import redirect, render
+from django.urls import reverse
 
 from .forms import EmailAuthenticationForm
 from .models import BuyerType, Role
@@ -17,6 +18,11 @@ class SAMSLoginView(LoginView):
     authentication_form = EmailAuthenticationForm
     redirect_authenticated_user = True
 
+    def get_default_redirect_url(self):
+        if self.request.user.is_farmer:
+            return reverse("production:dashboard")
+        return reverse("accounts:home")
+
 
 @login_required
 def home(request):
@@ -26,7 +32,8 @@ def home(request):
 
 def sign_up(request):
     if request.user.is_authenticated:
-        return redirect("accounts:home")
+        destination = "production:dashboard" if request.user.is_farmer else "accounts:home"
+        return redirect(destination)
     form = SignUpForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
         data = form.cleaned_data
@@ -51,5 +58,6 @@ def sign_up(request):
             authenticated_user = authenticate(request, email=user.email, password=data["password"])
             if authenticated_user is not None:
                 login(request, authenticated_user)
-                return redirect("accounts:home")
+                destination = "production:dashboard" if authenticated_user.is_farmer else "accounts:home"
+                return redirect(destination)
     return render(request, "accounts/sign_up.html", {"form": form})

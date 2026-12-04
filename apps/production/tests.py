@@ -36,13 +36,49 @@ class WelcomeAndAccessTests(TestCase):
     def test_public_root_is_the_welcome_page(self):
         response = self.client.get(reverse("home"))
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Welcome to SAMS")
+        self.assertContains(response, "Welcome, farmers")
+        self.assertContains(response, "production/images/sams-logo.jpeg")
         self.assertContains(response, reverse("accounts:login"))
         self.assertContains(response, reverse("accounts:sign_up"))
+
+    def test_farmer_pages_require_sign_in(self):
+        urls = (
+            reverse("production:dashboard"),
+            reverse("production:farm_list"),
+            reverse("production:farm_create"),
+            reverse("production:farm_detail", args=(1,)),
+            reverse("production:farm_update", args=(1,)),
+            reverse("production:plot_create", args=(1,)),
+            reverse("production:plot_update", args=(1,)),
+        )
+        for url in urls:
+            with self.subTest(url=url):
+                response = self.client.get(url)
+                self.assertRedirects(
+                    response,
+                    f"{reverse('accounts:login')}?next={url}",
+                )
 
     def test_dashboard_requires_sign_in(self):
         response = self.client.get(reverse("production:dashboard"))
         self.assertRedirects(response, f"{reverse('accounts:login')}?next={reverse('production:dashboard')}")
+
+    def test_farmer_login_redirects_to_farm_dashboard(self):
+        farmer = create_farmer("login-farmer@example.com")
+        response = self.client.post(reverse("accounts:login"), {
+            "username": farmer.email,
+            "password": PASSWORD,
+        })
+        self.assertRedirects(response, reverse("production:dashboard"))
+
+    def test_buyer_login_redirects_to_account_home(self):
+        buyer = User.objects.create_user("login-buyer@example.com", PASSWORD, role=Role.BUYER,
+                                         first_name="Buyer", last_name="User")
+        response = self.client.post(reverse("accounts:login"), {
+            "username": buyer.email,
+            "password": PASSWORD,
+        })
+        self.assertRedirects(response, reverse("accounts:home"))
 
     def test_signed_in_farmer_lands_on_the_protected_dashboard(self):
         farmer = create_farmer("signed-in@example.com")
@@ -70,7 +106,7 @@ class WelcomeAndAccessTests(TestCase):
         user = User.objects.get(email="new-farmer@example.com")
         self.assertEqual(user.role, Role.FARMER)
         self.assertEqual(user.farmer_profile.display_name, "Ama Farm")
-        self.assertRedirects(response, reverse("accounts:home"))
+        self.assertRedirects(response, reverse("production:dashboard"))
         self.assertTrue(response.wsgi_request.user.is_authenticated)
 
 
@@ -110,3 +146,11 @@ class FarmOwnershipTests(TestCase):
         self.assertRedirects(response, reverse("production:farm_detail", args=(own_farm.pk,)))
         self.assertTrue(Plot.objects.filter(farm=own_farm, name="North plot").exists())
         self.assertEqual(self.client.get(reverse("production:plot_create", args=(other_farm.pk,))).status_code, 404)
+
+    def test_farmer_cannot_edit_another_farmers_plot(self):
+        foreign_farm = create_farm(self.other_farmer, "Private Farm")
+        foreign_plot = Plot.objects.create(farm=foreign_farm, name="Private plot", status="ACTIVE")
+        self.assertEqual(
+            self.client.get(reverse("production:plot_update", args=(foreign_plot.pk,))).status_code,
+            404,
+        )
