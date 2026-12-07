@@ -89,21 +89,22 @@ The following are outside the current scope:
 
 ## 10. Development Status
 
-**Current stage:** Initial project setup and architecture foundation.
+**Current stage:** Core accounts and initial Farm Production Management are implemented; the other functional modules remain in progress.
 
 Completed:
 - Django project initialized.
 - Five functional Django apps created and registered.
 - PostgreSQL-ready database configuration prepared.
 - Local development environment configured.
-- Initial project documentation created.
+- Role-based authentication and farmer/buyer profiles implemented.
+- Public landing, login, and sign-up pages integrated with Django authentication.
+- Farmer-scoped farm and plot registration, listing, details, and editing implemented.
+- Initial project documentation and focused account/production tests added.
 
 Pending:
-- User authentication and account management.
-- Database models and relationships.
-- Implementation of the four functional modules.
-- Frontend development and integration.
-- Testing and deployment.
+- Inventory, marketplace, and finance functionality.
+- Remaining features and integrations across the functional modules.
+- Deployment configuration and release validation.
 
 ## 11. Local Setup
 
@@ -138,7 +139,7 @@ The application will be available at `http://127.0.0.1:8000/`.
 
 ## 12. Project Team
 
-The project is developed collaboratively by a team of four members, with responsibilities distributed across project coordination, technical development, module implementation, testing, and documentation.
+The project is developed collaboratively by a team of five members, with responsibilities distributed across project coordination, technical development, module implementation, testing, and documentation.
 
 ---
 
