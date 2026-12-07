@@ -20,6 +20,7 @@ from django.views.generic import ListView
 from .models import BuyerProfile, BuyerType, FarmerProfile, Role
 from .permissions import (BuyerRequiredMixin, FarmerOwnedQuerysetMixin, FarmerRequiredMixin, RoleRequiredMixin,
                           buyer_required, farmer_required, role_required)
+from .registration_forms import SignUpForm
 from .services import register_buyer, register_farmer
 
 User = get_user_model()
@@ -36,6 +37,66 @@ def make_farmer(email="f@example.com", name="F Farms"):
 
 def make_buyer(email="b@example.com"):
     return register_buyer(email=email, password=PW, first_name="B", last_name="B")
+
+
+class SignUpPasswordValidationTests(TestCase):
+    def signup_form(self, *, email, first_name, last_name, password):
+        return SignUpForm({
+            "first_name": first_name,
+            "last_name": last_name,
+            "email": email,
+            "role": Role.FARMER,
+            "display_name": "Farm profile",
+            "password": password,
+            "password_confirm": password,
+        })
+
+    def test_password_similar_to_email_is_rejected(self):
+        email = "field.owner987@example.com"
+        form = self.signup_form(
+            email=email,
+            first_name="Alexandra",
+            last_name="Morrison",
+            password=email,
+        )
+
+        self.assertFalse(form.is_valid())
+        self.assertTrue(any("e-mail address" in error for error in form.non_field_errors()))
+        self.assertFalse(User.objects.filter(email=email).exists())
+
+    def test_password_similar_to_first_name_is_rejected(self):
+        form = self.signup_form(
+            email="farmer.unique987@example.com",
+            first_name="Alexandra",
+            last_name="Morrison",
+            password="Alexandra2026!",
+        )
+
+        self.assertFalse(form.is_valid())
+        self.assertTrue(any("first name" in error for error in form.non_field_errors()))
+
+    def test_password_similar_to_last_name_is_rejected(self):
+        form = self.signup_form(
+            email="farmer.unique987@example.com",
+            first_name="Alexandra",
+            last_name="Morrison",
+            password="Morrison2026!",
+        )
+
+        self.assertFalse(form.is_valid())
+        self.assertTrue(any("last name" in error for error in form.non_field_errors()))
+
+    def test_unrelated_password_passes_configured_validators(self):
+        email = "farmer.unique987@example.com"
+        form = self.signup_form(
+            email=email,
+            first_name="Alexandra",
+            last_name="Morrison",
+            password="VioletRiver928!",
+        )
+
+        self.assertTrue(form.is_valid(), form.errors)
+        self.assertFalse(User.objects.filter(email=email).exists())
 
 
 # ============================================================== model and DB rules

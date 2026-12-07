@@ -139,7 +139,7 @@ The application will be available at `http://127.0.0.1:8000/`.
 
 ## 12. Project Team
 
-The project is developed collaboratively by a team of four members, with responsibilities distributed across project coordination, technical development, module implementation, testing, and documentation.
+The project is developed collaboratively by a team of five members, with responsibilities distributed across project coordination, technical development, module implementation, testing, and documentation.
 
 ---
 

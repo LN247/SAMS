@@ -23,8 +23,9 @@
       <div class="row g-3">
         {% for farm in farms|slice:":4" %}
         <div class="col-lg-6"><a class="card sams-card h-100 text-decoration-none text-dark" href="{% url 'production:farm_detail' farm.pk %}"><div class="card-body">
-          <span class="badge text-bg-light">{{ farm.status }}</span><h3 class="h5 mt-3 mb-1">{{ farm.name }}</h3><div class="sams-label">{{ farm.town }}, {{ farm.region }}</div>
-          <hr><div class="d-flex justify-content-between small"><span class="text-secondary">Farm area</span><strong>{% if farm.total_area %}{{ farm.total_area }} {{ farm.area_unit }}{% else %}—{% endif %}</strong></div>
+          <span class="badge text-bg-light">{{ farm.status }}</span><h3 class="h5 mt-3 mb-1">{{ farm.name }}</h3>
+          {% if farm.town or farm.region %}<div class="sams-label">{% if farm.town and farm.region %}{{ farm.town }}, {{ farm.region }}{% elif farm.town %}{{ farm.town }}{% else %}{{ farm.region }}{% endif %}</div>{% endif %}
+          <hr><div class="d-flex justify-content-between small"><span class="text-secondary">Farm area</span><strong>{% if farm.total_area is not None %}{{ farm.total_area }} {{ farm.area_unit }}{% else %}—{% endif %}</strong></div>
           <div class="d-flex justify-content-between small mt-2"><span class="text-secondary">Plots</span><strong>{{ farm.plot_count }}</strong></div>
         </div></a></div>
         {% empty %}

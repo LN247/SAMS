@@ -47,7 +47,7 @@ def farm_list(request):
 @farmer_required
 def farm_create(request):
     profile = _farmer_profile(request.user)
-    form = FarmForm(request.POST or None)
+    form = FarmForm(request.POST or None, instance=Farm(farmer=profile))
     if request.method == "POST" and form.is_valid():
         farm = form.save(commit=False)
         farm.farmer = profile
@@ -78,7 +78,7 @@ def farm_detail(request, pk):
 def plot_create(request, farm_id):
     profile = _farmer_profile(request.user)
     farm = get_object_or_404(Farm, pk=farm_id, farmer=profile)
-    form = PlotForm(request.POST or None)
+    form = PlotForm(request.POST or None, instance=Plot(farm=farm))
     if request.method == "POST" and form.is_valid():
         plot = form.save(commit=False)
         plot.farm = farm

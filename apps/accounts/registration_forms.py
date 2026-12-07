@@ -1,4 +1,5 @@
 from django import forms
+from django.contrib.auth import get_user_model
 from django.contrib.auth.password_validation import validate_password
 
 from .models import BuyerType, Role
@@ -36,7 +37,12 @@ class SignUpForm(forms.Form):
         if password and confirm and password != confirm:
             self.add_error("password_confirm", "The passwords do not match.")
         if password:
-            validate_password(password)
+            user = get_user_model()(
+                email=cleaned.get("email", ""),
+                first_name=cleaned.get("first_name", ""),
+                last_name=cleaned.get("last_name", ""),
+            )
+            validate_password(password, user=user)
         if cleaned.get("role") == Role.FARMER and not cleaned.get("display_name", "").strip():
             self.add_error("display_name", "Enter the name to use for your farmer profile.")
         if cleaned.get("role") == Role.BUYER:
