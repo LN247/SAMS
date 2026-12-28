@@ -1,0 +1,41 @@
+{% extends "accounts/base.html" %}
+{% block title %}Sign up{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-9 col-xl-8">
+    <div class="card sams-card bg-white"><div class="card-body p-4 p-lg-5">
+      <h1 class="h3 fw-bold mb-1">Create your SAMS account</h1>
+      <p class="text-secondary mb-4">Choose an account type and enter your details.</p>
+      {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="row g-3">
+          {% for field in form %}
+          <div class="col-md-6" data-field="{{ field.name }}">
+            <label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+            {{ field }}
+            {% for error in field.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+          </div>
+          {% endfor %}
+        </div>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-4">
+          <a href="{% url 'accounts:login' %}" class="text-success">Already have an account? Log in</a>
+          <button type="submit" class="btn btn-sams px-4">Create account</button>
+        </div>
+      </form>
+    </div></div>
+  </div>
+</div>
+<script>
+  const role = document.getElementById("id_role");
+  const farmerFields = ["display_name", "region", "bio"];
+  const buyerFields = ["buyer_type", "business_name", "default_delivery_address"];
+  function updateProfileFields() {
+    const farmer = role.value === "FARMER";
+    farmerFields.forEach(name => document.querySelector(`[data-field="${name}"]`).hidden = !farmer);
+    buyerFields.forEach(name => document.querySelector(`[data-field="${name}"]`).hidden = farmer);
+  }
+  role.addEventListener("change", updateProfileFields);
+  updateProfileFields();
+</script>
+{% endblock %}

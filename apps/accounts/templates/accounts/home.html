@@ -6,8 +6,9 @@
 <div class="card shadow-sm mt-4"><div class="card-body">
   {% if user.is_farmer %}
     <h2 class="h5">Farmer area</h2>
-    <p class="mb-0">Your farms, production, stock, sales and finances will appear here as the modules are built.
-      {% if user.farmer_profile %}Public name: <strong>{{ user.farmer_profile.display_name }}</strong>.{% endif %}</p>
+    <p>Your farms and plots are available in Farm Production Management.
+      {% if user.farmer_profile %}Profile: <strong>{{ user.farmer_profile.display_name }}</strong>.{% endif %}</p>
+    <a class="btn btn-sams" href="{% url 'production:dashboard' %}">Open farm dashboard</a>
   {% elif user.is_buyer %}
     <h2 class="h5">Buyer area</h2>
     <p class="mb-0">Browsing the marketplace and placing orders will appear here when the marketplace module is built.</p>

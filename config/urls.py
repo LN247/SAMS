@@ -17,7 +17,11 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import include, path
 
+from apps.production import views as production_views
+
 urlpatterns = [
+    path('', production_views.welcome, name='home'),
+    path('production/', include('apps.production.urls')),
     path('admin/', admin.site.urls),
     path('accounts/', include('apps.accounts.urls')),
 ]
